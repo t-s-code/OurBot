@@ -24,6 +24,7 @@ class MemberInactivityJob:
             # elif they have the member role:
                 # logger.warn("Converting member to inactive due to not posting in DAYS days. NAME (USERNAME - ID)")
                 # remove their member role and add the inactive member role
+                # update their member activity record in the db
             # else they somehow dont have any of the roles:
                 # logger.warn("Expected member to have at least one role. NAME (USERNAME - ID)")
         # do this with a couple of helper methods, like the other job, so this method is easy to read
