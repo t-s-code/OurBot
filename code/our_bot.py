@@ -5,6 +5,8 @@ import discord
 from discord import app_commands
 
 from core.database import Database
+from core.logger import Logger
+from core.member_service import MemberService
 from jobs import ChannelScanningJob, MemberInactivityJob
 
 class OurBot:
@@ -18,6 +20,9 @@ class OurBot:
         )
         self._command_tree = app_commands.CommandTree(self._discord_client)
 
+        self._logger = Logger(self._discord_client, self._config)
+        self._member_service = MemberService(self._discord_client, self._config)
+
         self._database = Database(
             discord_client=self._discord_client,
             config=self._config
@@ -30,9 +35,10 @@ class OurBot:
         )
 
         self._member_inactivity_job = MemberInactivityJob(
-            discord_client=self._discord_client,
             database=self._database,
-            config=self._config
+            config=self._config,
+            member_service=self._member_service,
+            logger=self._logger
         )
 
         self._register_events()

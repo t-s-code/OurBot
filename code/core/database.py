@@ -26,10 +26,14 @@ class Database:
         async with self._lock:
             return self._in_memory_database.get_member_activity(user_id)
 
-    # TODO 5 - get_member_activities(self)
+    async def get_member_activities(self):
+        async with self._lock:
+            return self._in_memory_database.get_member_activities()
 
-    # TODO 5 - delete_member_activity(self, user_id)
-    # ensure to use the dry_run flag when adding new method to DatabaseChannel
+    async def delete_member_activity(self, user_id):
+        async with self._lock:
+            self._in_memory_database.delete_member_activity(user_id)
+            await self._database_channel.delete_member_activity(user_id)
     
     async def upsert_record(self, record):
         async with self._lock:

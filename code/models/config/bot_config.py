@@ -13,6 +13,7 @@ class BotConfig:
     server_id: int
     activity_db_channel_id: int
     scanning_db_channel_id: int
+    log_channel_id: int
     channel_scanning_config: ChannelScanningConfig
     channel_pruning_configs: List[ChannelPruningConfig]
     member_inactivity_config: MemberInactivityConfig
