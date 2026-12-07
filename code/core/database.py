@@ -27,8 +27,6 @@ class Database:
             return self._in_memory_database.get_member_activity(user_id)
 
     # TODO 5 - get_member_activities(self)
-
-    # TODO 5 - update_member_roles(self, to_add, to_remove)
     
     async def upsert_record(self, record):
         async with self._lock:
