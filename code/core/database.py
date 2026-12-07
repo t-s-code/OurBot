@@ -27,6 +27,9 @@ class Database:
             return self._in_memory_database.get_member_activity(user_id)
 
     # TODO 5 - get_member_activities(self)
+
+    # TODO 5 - delete_member_activity(self, user_id)
+    # ensure to use the dry_run flag when adding new method to DatabaseChannel
     
     async def upsert_record(self, record):
         async with self._lock:
