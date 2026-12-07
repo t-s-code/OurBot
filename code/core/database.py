@@ -26,6 +26,8 @@ class Database:
         async with self._lock:
             return self._in_memory_database.get_member_activity(user_id)
 
+    # TODO 5 - add get_member_activities()
+    
     async def upsert_record(self, record):
         async with self._lock:
             self._in_memory_database.upsert_record(record)
