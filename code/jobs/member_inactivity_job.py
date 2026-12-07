@@ -29,8 +29,9 @@ class MemberInactivityJob:
         return (next_run - now).total_seconds()
 
     async def _check_inactive_members(self):
-        days = self._config.member_inactivity_config.convert_after_days
-        inactive_cutoff = datetime.now(self._EASTERN_TZ) - timedelta(days=days)
+        cutoff_days = self._config.member_inactivity_config.convert_after_days
+        now = datetime.now(self._EASTERN_TZ)
+        inactive_cutoff = now - timedelta(days=cutoff_days)
 
         records = await self._database.get_member_activities()
         stale_records = [
@@ -40,7 +41,8 @@ class MemberInactivityJob:
         ]
 
         for record in stale_records:
-            await self._handle_inactive_member(record, days)
+            days_since_last_post = (now - record.last_seen_message_timestamp).days
+            await self._handle_inactive_member(record, days_since_last_post)
 
         await self._database.flush_updates()
 
