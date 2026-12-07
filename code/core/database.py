@@ -26,6 +26,15 @@ class Database:
         async with self._lock:
             return self._in_memory_database.get_member_activity(user_id)
 
+    async def get_member_activities(self):
+        async with self._lock:
+            return self._in_memory_database.get_member_activities()
+
+    async def delete_member_activity(self, user_id):
+        async with self._lock:
+            self._in_memory_database.delete_member_activity(user_id)
+            await self._database_channel.delete_member_activity(user_id)
+    
     async def upsert_record(self, record):
         async with self._lock:
             self._in_memory_database.upsert_record(record)

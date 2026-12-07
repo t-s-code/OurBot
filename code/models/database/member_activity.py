@@ -46,3 +46,6 @@ class MemberActivityRecord:
             )
         else:
             return self
+
+    def replace_status(self, status):
+        return replace(self, status=status)

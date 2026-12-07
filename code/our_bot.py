@@ -5,7 +5,9 @@ import discord
 from discord import app_commands
 
 from core.database import Database
-from jobs import ChannelScanningJob
+from core.logger import Logger
+from core.member_service import MemberService
+from jobs import ChannelScanningJob, MemberInactivityJob
 
 class OurBot:
     def __init__(self, config):
@@ -18,6 +20,9 @@ class OurBot:
         )
         self._command_tree = app_commands.CommandTree(self._discord_client)
 
+        self._logger = Logger(self._discord_client, self._config)
+        self._member_service = MemberService(self._discord_client, self._config)
+
         self._database = Database(
             discord_client=self._discord_client,
             config=self._config
@@ -27,6 +32,13 @@ class OurBot:
             discord_client=self._discord_client,
             database=self._database,
             config=self._config
+        )
+
+        self._member_inactivity_job = MemberInactivityJob(
+            database=self._database,
+            config=self._config,
+            member_service=self._member_service,
+            logger=self._logger
         )
 
         self._register_events()
@@ -82,8 +94,9 @@ class OurBot:
 
         await self._database.load()
         channel_scanning_task = asyncio.create_task(self._channel_scanning_job.run())
+        member_inactivity_task = asyncio.create_task(self._member_inactivity_job.run())
 
-        await channel_scanning_task
+        await asyncio.gather(channel_scanning_task, member_inactivity_task)
 
     async def _on_message(self, message):
         await self._channel_scanning_job.on_message(message)

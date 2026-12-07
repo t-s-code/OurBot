@@ -52,6 +52,16 @@ class DatabaseChannel:
         if created_message_id is not None:
             self._message_id_by_key[key] = created_message_id
 
+    async def delete_member_activity(self, user_id):
+        message_id = self._message_id_by_key[user_id]
+        del self._message_id_by_key[user_id]
+
+        if self._config.dry_run:
+            print(f"Would have deleted message={message_id} in {self._activity_db_channel.name}")
+        else:
+            message = self._activity_db_channel.get_partial_message(message_id)
+            await message.delete()
+
     async def _upsert_record(self, channel, text, message_id):
         if message_id is None:
             if self._config.dry_run:
