@@ -13,14 +13,19 @@ class MemberInactivityJob:
         # filter down to only records where the member is active and the last post date <= inactive_date
         # for each record:
             # get the member's roles
-            # if they are no longer in the guild, Mark their record as inactive
-            # elif they have the inactive member role, log unexpected insctive member & mark uodate the record to show they are already inactive
-            # elif they have established member role, log "Established member <display name> (user name) hasnt posted in X days"
-            # elif they have the member role, remove their member role and add the inactive member role and log "Member converted to inactive"
-            # else they somehow dont have any of the roles, log "Expected member to have at least one role: <display name> (user name)"
-        # do this with a couple of helper methods, like the ither job, so this method is easy to read
+            # if they are no longer in the guild:
+                # logger.log("NAME (USERNAME - ID) is no longer in our server, deleting their member activity record")
+                # delete their record
+            # elif they have the inactive member role:
+                # logger.warn("Member's activity record shows active but they have the inactive role. Updating their record to match their actual roles. NAME (USERNAME - ID)")
+                # Uodate the record to show they are already inactive
+            # elif they have established member role:
+                # logger.warn("Established member hasn't posted in DAYS days. NAME (USERNAME - ID)")
+            # elif they have the member role:
+                # logger.warn("Converting member to inactive due to not posting in DAYS days. NAME (USERNAME - ID)")
+                # remove their member role and add the inactive member role
+            # else they somehow dont have any of the roles:
+                # logger.warn("Expected member to have at least one role. NAME (USERNAME - ID)")
+        # do this with a couple of helper methods, like the other job, so this method is easy to read
+        # also keep it mostly DRY unless it kills readability to reduce repitition
         pass
-        # TODO Me:
-        # add todo in DB for get all records
-        # add todo to add method to log to a log channel
-        # add todo to update a members roles
