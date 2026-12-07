@@ -14,6 +14,7 @@ def main():
         server_id = 1356994559485153442,
         activity_db_channel_id = 1533468216523886682,
         scanning_db_channel_id = 1533468301626314773,
+        log_channel_id = 0, # TODO, add field to config
         channel_scanning_config = ChannelScanningConfig(
             minutes_between_scans = 60
         ),
@@ -26,7 +27,7 @@ def main():
         ],
         member_inactivity_config = MemberInactivityConfig(
             convert_after_days = 30,
-            # TODO 5 - add fields to config class
+            # TODO 5 - add the following three fields to config class
             member_role_id = 1357055359675797544,
             inactive_member_role_id = 1376362210959560816,
             established_member_role_id = 1423688892833333248,
