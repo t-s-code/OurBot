@@ -14,7 +14,7 @@ def main():
         server_id = 1356994559485153442,
         activity_db_channel_id = 1533468216523886682,
         scanning_db_channel_id = 1533468301626314773,
-        log_channel_id = 0,
+        log_channel_id = 1586562633723805707,
         channel_scanning_config = ChannelScanningConfig(
             minutes_between_scans = 60
         ),
