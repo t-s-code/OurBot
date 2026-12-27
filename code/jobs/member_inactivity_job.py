@@ -19,7 +19,7 @@ class MemberInactivityJob:
     async def run(self):
         while True:
             await asyncio.sleep(self._seconds_until_next_run())
-            await self._check_inactive_members()
+            await self._convert_members()
 
     def _seconds_until_next_run(self):
         now = datetime.now(self._EASTERN_TZ)
@@ -28,7 +28,7 @@ class MemberInactivityJob:
             next_run += timedelta(days=1)
         return (next_run - now).total_seconds()
 
-    async def _check_inactive_members(self):
+    async def _convert_members(self):
         cutoff_days = self._config.member_inactivity_config.convert_after_days
         now = datetime.now(self._EASTERN_TZ)
         inactive_cutoff = now - timedelta(days=cutoff_days)

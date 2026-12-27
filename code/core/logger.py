@@ -9,6 +9,7 @@ class Logger:
         print(text)
 
     async def warn(self, text):
+        self.log(text)
         if self._config.dry_run:
             print(f"[DRY RUN] Would warn in log channel: {text}")
             return
