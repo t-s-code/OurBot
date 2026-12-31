@@ -16,8 +16,10 @@ class ChannelScanningJob:
         self._next_scan_timestamp_by_channel_id = dict()
 
     async def run(self):
-        print("Scan Job started")
-        await self.scan_all_channels()
+        async with self._database.get_job_lock():
+          print("ChannelScanningJob - scanning all channels")
+          await self.scan_all_channels()
+          print("ChannelScanningJob - all channels scanned")
 
         while True:
             await asyncio.sleep(5)
@@ -26,7 +28,10 @@ class ChannelScanningJob:
 
             if scan_at <= datetime.now(timezone.utc):
                 del self._next_scan_timestamp_by_channel_id[channel_id]
-                await self.process_new_messages_in_channel(channel_id)
+                async with self._database.get_job_lock():
+                  print(f"ChannelScanningJob - processing new messages in channel {channel_id}")
+                  await self.process_new_messages_in_channel(channel_id)
+                  print(f"ChannelScanningJob - done with {channel_id}")
 
     async def scan_all_channels(self):
         for channel in self._get_visible_channels():

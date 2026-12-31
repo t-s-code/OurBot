@@ -11,6 +11,12 @@ class Database:
         self._lock = asyncio.Lock()
         self._in_memory_database = None
         self._database_channel = DatabaseChannel(self._discord_client, self._config)
+        self._job_lock = None
+
+    def get_job_lock(self):
+      if self._job_lock is None:
+        self._job_lock = asyncio.Lock()
+      return self._job_lock
 
     async def load(self):
         async with self._lock:
@@ -26,6 +32,15 @@ class Database:
         async with self._lock:
             return self._in_memory_database.get_member_activity(user_id)
 
+    async def get_member_activities(self):
+        async with self._lock:
+            return self._in_memory_database.get_member_activities()
+
+    async def delete_member_activity(self, user_id):
+        async with self._lock:
+            self._in_memory_database.delete_member_activity(user_id)
+            await self._database_channel.delete_member_activity(user_id)
+    
     async def upsert_record(self, record):
         async with self._lock:
             self._in_memory_database.upsert_record(record)

@@ -24,12 +24,16 @@ class InMemoryDatabase:
     def get_member_activity(self, member_id):
         return self._member_activity_record_by_member_id.get(member_id, None)
 
+    def get_member_activities(self):
+        return list(self._member_activity_record_by_member_id.values())
+
+    def delete_member_activity(self, member_id):
+        del self._member_activity_record_by_member_id[member_id]
+        self._updated_ids.discard(member_id)
+
     def upsert_record(self, record):
         if isinstance(record, MemberActivityRecord):
-            existing = self._member_activity_record_by_member_id.get(record.member_id)
-            if existing is not None and record.last_seen_message_id <= existing.last_seen_message_id:
-                raise ValueError("Expected message id to always increase on updates")
-            self. _member_activity_record_by_member_id[record.member_id] = record
+            self._member_activity_record_by_member_id[record.member_id] = record
             self._updated_ids.add(record.member_id)
         elif isinstance(record, ChannelScanningCursor):
             existing = self._channel_scanning_cursor_by_channel_id.get(record.channel_id)
