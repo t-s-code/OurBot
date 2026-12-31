@@ -11,6 +11,12 @@ class Database:
         self._lock = asyncio.Lock()
         self._in_memory_database = None
         self._database_channel = DatabaseChannel(self._discord_client, self._config)
+        self._job_lock = None
+
+    def get_job_lock(self):
+      if self._job_lock is None:
+        self._job_lock = asyncio.Lock()
+      return self._job_lock
 
     async def load(self):
         async with self._lock:

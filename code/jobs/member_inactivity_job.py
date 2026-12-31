@@ -2,7 +2,11 @@
 
 import asyncio
 from datetime import datetime, time, timedelta
-from zoneinfo import ZoneInfo
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    from backports.zoneinfo import ZoneInfo
+
 
 from models.database.member_activity import MemberActivityStatus
 
@@ -19,7 +23,10 @@ class MemberInactivityJob:
     async def run(self):
         while True:
             await asyncio.sleep(self._seconds_until_next_run())
-            await self._convert_members()
+            async with self._database.get_job_lock():
+              print("MemberInactivityJob running")
+              await self._convert_members()
+              print("MemberInactivityJob finished")
 
     def _seconds_until_next_run(self):
         now = datetime.now(self._EASTERN_TZ)
